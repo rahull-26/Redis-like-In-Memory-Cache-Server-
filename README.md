@@ -205,7 +205,7 @@ total_keys:1
 
 | Decision | Rationale |
 |----------|-----------|
-| **Thread-per-Client** over Event Loop | Simpler to implement; each client gets isolated execution context |
+| **Thread-per-Client** over Event Loop | Simple to implement; each client gets isolated execution context |
 | **`shared_mutex`** for Store | Allows multiple concurrent reads (`shared_lock`) while exclusive writes (`unique_lock`) prevent race conditions |
 | **`std::list` + `std::unordered_map`** for LRU | O(1) insert, access, and eviction — the classic LRU interview solution |
 | **`std::deque`** for Lists | O(1) push/pop on both ends AND O(1) random access by index |
